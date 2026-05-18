@@ -13,7 +13,6 @@ class FileManagerXLSX(FileManager):
         if not hasattr(cls, 'instance'):
             cls.instance = super(FileManagerXLSX, cls).__new__(cls)
         return cls.instance
-    # end def
 
     def store_on_disk(
             self,
@@ -26,4 +25,3 @@ class FileManagerXLSX(FileManager):
             input(f"{e} - Could not write the spreadsheet.")
 
         writer.close()
-    # end def

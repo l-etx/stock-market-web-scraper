@@ -21,7 +21,6 @@ class LocalStockFilter(LocalFilter):
 
     def __init__(self):
         self.indicators_partial_url: str = 'https://www.investsite.com.br/principais_indicadores.php?cod_negociacao='
-    # end def
 
     def apply_financial_filters(self, dataframe_parser: DataframeParser) -> pd.DataFrame:
         r"""
@@ -76,7 +75,6 @@ class LocalStockFilter(LocalFilter):
         rich.print('[blue]Finished')
         return stocks_data_frame.head(20)
 
-    # end def
 
     @staticmethod
     def drop_low_financial_volume(
@@ -101,7 +99,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def drop_negative_profit_stocks(
@@ -119,7 +116,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def sort_by_ev_ebit(
@@ -137,7 +133,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def drop_duplicated_stocks_by_financial_volume(
@@ -197,7 +192,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     def drop_stocks_in_bankruptcy(
             self,
@@ -270,4 +264,3 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def

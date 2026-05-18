@@ -8,4 +8,3 @@ class FileManager(ABC):
             stocks_data_frame
     ):
         raise NotImplementedError
-    # end def

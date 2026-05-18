@@ -61,7 +61,6 @@ class WebDriver:
         # Reducing number of requests, using keep-alive and improving performance by using Cache
         self.session = CacheControl(requests.Session(), cache=FileCache('.web_cache'))
 
-    # end def
 
     def get_stocks_table(
             self
@@ -93,7 +92,6 @@ class WebDriver:
 
         return stocks_list
 
-    # end def
     def update_indicators_url(self) -> None:
         r"""
         Get indicators URL and reformat it to updated link date.
@@ -114,4 +112,3 @@ class WebDriver:
         if is_text_in_xpath(self.indicators_url_status, webpage_text_status):
             self.update_indicators_url()
 
-    # end def
