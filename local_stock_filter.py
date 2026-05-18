@@ -13,6 +13,8 @@ from dataframe_parser import DataframeParser
 from local_filter import LocalFilter
 from web_stock_filter import WebStockFilter
 
+_TOP_STOCKS_CUTOFF = 40
+
 
 class LocalStockFilter(LocalFilter):
     companies_in_bankruptcy_list = []
@@ -148,8 +150,7 @@ class LocalStockFilter(LocalFilter):
         -------
         Pandas `DataFrame`
         """
-        # Maintain only first 40 most valuable stocks
-        stocks_data_frame.drop(stocks_data_frame.index[41:], inplace=True)
+        stocks_data_frame.drop(stocks_data_frame.index[_TOP_STOCKS_CUTOFF + 1:], inplace=True)
         stocks_data_frame.reset_index(drop=True, inplace=True)
 
         # Gets stock names and financial volumes to map each other
@@ -260,8 +261,10 @@ class LocalStockFilter(LocalFilter):
                     ),
                 )
 
-            [th.start() for th in threads]
-            [th.join() for th in threads]
+            for th in threads:
+                th.start()
+            for th in threads:
+                th.join()
 
         stocks_data_frame = stocks_data_frame[~stocks_data_frame.Stock.isin(self.companies_in_bankruptcy_list)]
 
