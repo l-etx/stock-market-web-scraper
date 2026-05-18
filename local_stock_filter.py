@@ -209,7 +209,7 @@ class LocalStockFilter(LocalFilter):
         -------
         Pandas `DataFrame`
         """
-        if settings.STORE_PICLE:
+        if settings.STORE_PICKLE:
             # Stores dataframe on disk and exits.
             stocks_data_frame.to_pickle(settings.PICKLE_FILEPATH)
             exit()
