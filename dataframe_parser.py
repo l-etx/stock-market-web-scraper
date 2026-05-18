@@ -7,9 +7,7 @@ from web_driver import WebDriver
 
 
 class DataframeParser:
-    companies_in_bankruptcy_list = []
-
-    def __init__(self, web_driver: WebDriver()):
+    def __init__(self, web_driver: WebDriver):
         self.drop_columns_list = [
             'Empresa', 'Data Preço', 'Data Dem.Financ.', 'Consolidação', 'ROTanC', 'ROInvC', 'RPL', 'ROA',
             'Margem Líquida', 'Margem Bruta', 'Giro Ativo', 'Alav.Financ.', 'Passivo/PL', 'Preço/Lucro', 'Preço/VPA',
