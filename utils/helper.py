@@ -11,10 +11,4 @@ def print_full_dataframe(dataframe) -> None:
 
 
 def is_text_in_xpath(text: str, xpath: WebElement) -> bool:
-    r"""
-    Find if desired text is present in the provided XPATH.
-    """
-    if text in xpath.text:
-        return True
-    else:
-        return False
+    return text in xpath.text
