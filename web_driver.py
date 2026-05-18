@@ -15,30 +15,32 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 
-class WebDriver:
-    indicators_url: str = (
-        'https://www.investsite.com.br/selecao_acoes.php?dt_arr=%255B%252220230907%2522%252C%2522atual%2522'
-        '%255D&ROTanC_min=&ROTanC_max=&ROInvC_min=&ROInvC_max=&chk_lst%5B%5D=itm8&ROE_min=&ROE_max=&ROA_min'
-        '=&ROA_max=&margem_liquida_min=&margem_liquida_max=&margem_bruta_min=&margem_bruta_max'
-        '=&margem_EBIT_min=&margem_EBIT_max=&chk_lst%5B%5D=itm13&giro_ativo_min=&giro_ativo_max'
-        '=&fin_leverage_min=&fin_leverage_max=&debt_equity_min=&debt_equity_max=&p_e_min=&p_e_max=&p_bv_min'
-        '=&p_bv_max=&p_receita_liquida_min=&p_receita_liquida_max=&p_FCO_min=&p_FCO_max=&p_FCF1_min'
-        '=&p_FCF1_max=&p_EBIT_min=&p_EBIT_max=&p_ncav_min=&p_ncav_max=&p_ativo_total_min=&p_ativo_total_max'
-        '=&p_capital_giro_min=&p_capital_giro_max=&EV_EBIT_min=&EV_EBIT_max=&chk_lst%5B%5D=itm26'
-        '&EV_EBITDA_min=&EV_EBITDA_max=&EV_receita_liquida_min=&EV_receita_liquida_max=&EV_FCO_min'
-        '=&EV_FCO_max=&EV_FCF1_min=&EV_FCF1_max=&EV_ativo_total_min=&EV_ativo_total_max=&div_yield_min'
-        '=&div_yield_max=&chk_lst%5B%5D=itm32&vol_financ_min=&vol_financ_max=&chk_lst%5B%5D=itm33'
-        '&market_cap_min=&market_cap_max=&setor='
-    )
-    link_date_lower_bound: int = 65
-    link_date_higher_bound: int = 73
-    old_date_str: str = indicators_url[link_date_lower_bound:link_date_higher_bound]
-    current_date = datetime.today().date()
-    updated_date: str = ''
+_INDICATORS_URL: str = (
+    'https://www.investsite.com.br/selecao_acoes.php?dt_arr=%255B%252220230907%2522%252C%2522atual%2522'
+    '%255D&ROTanC_min=&ROTanC_max=&ROInvC_min=&ROInvC_max=&chk_lst%5B%5D=itm8&ROE_min=&ROE_max=&ROA_min'
+    '=&ROA_max=&margem_liquida_min=&margem_liquida_max=&margem_bruta_min=&margem_bruta_max'
+    '=&margem_EBIT_min=&margem_EBIT_max=&chk_lst%5B%5D=itm13&giro_ativo_min=&giro_ativo_max'
+    '=&fin_leverage_min=&fin_leverage_max=&debt_equity_min=&debt_equity_max=&p_e_min=&p_e_max=&p_bv_min'
+    '=&p_bv_max=&p_receita_liquida_min=&p_receita_liquida_max=&p_FCO_min=&p_FCO_max=&p_FCF1_min'
+    '=&p_FCF1_max=&p_EBIT_min=&p_EBIT_max=&p_ncav_min=&p_ncav_max=&p_ativo_total_min=&p_ativo_total_max'
+    '=&p_capital_giro_min=&p_capital_giro_max=&EV_EBIT_min=&EV_EBIT_max=&chk_lst%5B%5D=itm26'
+    '&EV_EBITDA_min=&EV_EBITDA_max=&EV_receita_liquida_min=&EV_receita_liquida_max=&EV_FCO_min'
+    '=&EV_FCO_max=&EV_FCF1_min=&EV_FCF1_max=&EV_ativo_total_min=&EV_ativo_total_max=&div_yield_min'
+    '=&div_yield_max=&chk_lst%5B%5D=itm32&vol_financ_min=&vol_financ_max=&chk_lst%5B%5D=itm33'
+    '&market_cap_min=&market_cap_max=&setor='
+)
+_LINK_DATE_LOWER_BOUND: int = 65
+_LINK_DATE_UPPER_BOUND: int = 73
 
+
+class WebDriver:
     def __init__(
             self
     ) -> None:
+        self.indicators_url: str = _INDICATORS_URL
+        self.old_date_str: str = _INDICATORS_URL[_LINK_DATE_LOWER_BOUND:_LINK_DATE_UPPER_BOUND]
+        self.current_date = datetime.today().date()
+        self.updated_date: str = ''
         self.indicators_url_status: str = 'Sem registros para mostrar'
         self.indicators_url_xpath: str = '//*[@id="tabela_selecao_acoes"]/tbody/tr/td'
 
@@ -59,7 +61,6 @@ class WebDriver:
         # Reducing number of requests, using keep-alive and improving performance by using Cache
         self.session = CacheControl(requests.Session(), cache=FileCache('.web_cache'))
 
-    # end def
 
     def get_stocks_table(
             self
@@ -91,7 +92,6 @@ class WebDriver:
 
         return stocks_list
 
-    # end def
     def update_indicators_url(self) -> None:
         r"""
         Get indicators URL and reformat it to updated link date.
@@ -112,4 +112,3 @@ class WebDriver:
         if is_text_in_xpath(self.indicators_url_status, webpage_text_status):
             self.update_indicators_url()
 
-    # end def

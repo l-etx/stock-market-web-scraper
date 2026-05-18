@@ -22,7 +22,6 @@ def main():
         if not settings.USE_PICKLE_DATAFRAME:
             FileManagerXLSX().store_on_disk(stocks_data_frame)
             time.sleep(2)
-# end def
 
 
 if __name__ == "__main__":

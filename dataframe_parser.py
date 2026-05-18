@@ -7,9 +7,7 @@ from web_driver import WebDriver
 
 
 class DataframeParser:
-    companies_in_bankruptcy_list = []
-
-    def __init__(self, web_driver: WebDriver()):
+    def __init__(self, web_driver: WebDriver):
         self.drop_columns_list = [
             'Empresa', 'Data Preço', 'Data Dem.Financ.', 'Consolidação', 'ROTanC', 'ROInvC', 'RPL', 'ROA',
             'Margem Líquida', 'Margem Bruta', 'Giro Ativo', 'Alav.Financ.', 'Passivo/PL', 'Preço/Lucro', 'Preço/VPA',
@@ -18,7 +16,6 @@ class DataframeParser:
             '# Ações Total', '# Ações Ord.', '# Ações Pref.'
         ]
         self.web_driver = web_driver
-    # end def
 
     def prepare_dataframe(
             self,
@@ -70,7 +67,6 @@ class DataframeParser:
             print(f'Error parsing list of dataframes, list is empty or corrupted\nError message: {e}')
             raise SystemExit(1)
 
-    # end def
 
     def drop_and_rename_cols(self, stocks_data_frame: pd.DataFrame) -> pd.DataFrame:
         r"""
@@ -92,7 +88,6 @@ class DataframeParser:
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def drop_and_fill_nans(stocks_data_frame: pd.DataFrame) -> pd.DataFrame:
@@ -111,7 +106,6 @@ class DataframeParser:
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def remove_invalid_chars(stocks_data_frame: pd.DataFrame) -> pd.DataFrame:
@@ -135,7 +129,6 @@ class DataframeParser:
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def convert_data_type(stocks_data_frame: pd.DataFrame) -> pd.DataFrame:
@@ -165,7 +158,6 @@ class DataframeParser:
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def replace_nans_by_zero(stocks_data_frame: pd.DataFrame) -> pd.DataFrame:
@@ -183,4 +175,3 @@ class DataframeParser:
             print('Cannot replace data, dataframe is empty or corrupted.')
             raise SystemExit(1)
         return stocks_data_frame
-    # end def

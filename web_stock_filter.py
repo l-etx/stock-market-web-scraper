@@ -54,8 +54,6 @@ class WebStockFilter(WebDriver):
                         raise NoSuchElementException
                     else:
                         if not is_text_in_xpath(self.stock_bankruptcy_status, bankruptcy_situation):
-                            # print(f"Found {company_stock_link[-5:]} in bankruptcy to be removed "
-                            #       f"from selected stocks.")
                             with lock:
                                 companies_in_bankruptcy_list.append(company_stock_link[-5:])
         else:

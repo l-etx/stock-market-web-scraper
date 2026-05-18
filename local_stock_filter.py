@@ -13,13 +13,14 @@ from dataframe_parser import DataframeParser
 from local_filter import LocalFilter
 from web_stock_filter import WebStockFilter
 
+_TOP_STOCKS_CUTOFF = 40
+
 
 class LocalStockFilter(LocalFilter):
     companies_in_bankruptcy_list = []
 
     def __init__(self):
         self.indicators_partial_url: str = 'https://www.investsite.com.br/principais_indicadores.php?cod_negociacao='
-    # end def
 
     def apply_financial_filters(self, dataframe_parser: DataframeParser) -> pd.DataFrame:
         r"""
@@ -74,7 +75,6 @@ class LocalStockFilter(LocalFilter):
         rich.print('[blue]Finished')
         return stocks_data_frame.head(20)
 
-    # end def
 
     @staticmethod
     def drop_low_financial_volume(
@@ -99,7 +99,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def drop_negative_profit_stocks(
@@ -117,7 +116,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def sort_by_ev_ebit(
@@ -135,7 +133,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     @staticmethod
     def drop_duplicated_stocks_by_financial_volume(
@@ -148,8 +145,7 @@ class LocalStockFilter(LocalFilter):
         -------
         Pandas `DataFrame`
         """
-        # Maintain only first 40 most valuable stocks
-        stocks_data_frame.drop(stocks_data_frame.index[41:], inplace=True)
+        stocks_data_frame.drop(stocks_data_frame.index[_TOP_STOCKS_CUTOFF + 1:], inplace=True)
         stocks_data_frame.reset_index(drop=True, inplace=True)
 
         # Gets stock names and financial volumes to map each other
@@ -196,7 +192,6 @@ class LocalStockFilter(LocalFilter):
 
         return stocks_data_frame
 
-    # end def
 
     def drop_stocks_in_bankruptcy(
             self,
@@ -209,7 +204,7 @@ class LocalStockFilter(LocalFilter):
         -------
         Pandas `DataFrame`
         """
-        if settings.STORE_PICLE:
+        if settings.STORE_PICKLE:
             # Stores dataframe on disk and exits.
             stocks_data_frame.to_pickle(settings.PICKLE_FILEPATH)
             exit()
@@ -260,11 +255,12 @@ class LocalStockFilter(LocalFilter):
                     ),
                 )
 
-            [th.start() for th in threads]
-            [th.join() for th in threads]
+            for th in threads:
+                th.start()
+            for th in threads:
+                th.join()
 
         stocks_data_frame = stocks_data_frame[~stocks_data_frame.Stock.isin(self.companies_in_bankruptcy_list)]
 
         return stocks_data_frame
 
-    # end def
